@@ -67,23 +67,23 @@ int main(int argc, char** argv)
         std::filesystem::create_directories(dirPath);
     }
 
-    SbeDumpCollector dumpCollector;
+    //SbeDumpCollector dumpCollector;
 
-    auto failingUnitId = 0xFFFFFF; // Default or unspecified value
+    //auto failingUnitId = 0xFFFFFF; // Default or unspecified value
     if (failingUnit.has_value())
     {
-        failingUnitId = failingUnit.value();
+        //failingUnitId = failingUnit.value();
     }
 
     try
     {
         if ((type == SBE_DUMP_TYPE_SBE) || (type == SBE_DUMP_TYPE_MSBE))
         {
-            collectSBEDump(id, failingUnitId, pathStr, type);
+            //collectSBEDump(id, failingUnitId, pathStr, type);
         }
         else
         {
-            dumpCollector.collectDump(type, id, failingUnitId, pathStr);
+            //dumpCollector.collectDump(type, id, failingUnitId, pathStr);
         }
     }
     catch (const std::exception& e)

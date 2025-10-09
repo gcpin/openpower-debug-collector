@@ -187,10 +187,11 @@ std::vector<std::future<void>> SbeDumpCollector::spawnDumpCollectionProcesses(
 }
 
 bool SbeDumpCollector::logErrorAndCreatePEL(
-    const openpower::phal::sbeError_t& sbeError, uint64_t chipPos,
-    SBETypes sbeType, uint32_t cmdClass, uint32_t cmdType,
-    const std::filesystem::path& path)
+    const openpower::phal::sbeError_t& /*sbeError*/, uint64_t /*chipPos*/,
+    SBETypes /*sbeType*/, uint32_t /*cmdClass*/, uint32_t /*cmdType*/,
+    const std::filesystem::path& /*path*/)
 {
+    /*
     namespace fs = std::filesystem;
 
     std::string chipName;
@@ -299,7 +300,8 @@ bool SbeDumpCollector::logErrorAndCreatePEL(
                    "CHIPTYPE", chipName, "CHIPPOS", chipPos, "ERROR", e);
     }
 
-    return isDumpFailure;
+    return isDumpFailure;*/
+    return true;
 }
 
 void SbeDumpCollector::collectDumpFromSBE(
@@ -462,10 +464,10 @@ bool SbeDumpCollector::executeThreadStop(struct pdbg_target* target,
     return true;
 }
 
-void SbeDumpCollector::addLogDataToDump(uint32_t pelId, std::string src,
-                                        std::string chipName, uint64_t chipPos,
-                                        const std::filesystem::path& path)
-{
+void SbeDumpCollector::addLogDataToDump(uint32_t /*pelId*/, std::string /*src*/,
+                                        std::string /*chipName*/, uint64_t /*chipPos*/,
+                                        const std::filesystem::path& /*path*/)
+{/*
     std::filesystem::path info = path / "errorInfo";
     auto fileExists = std::filesystem::exists(info);
     std::ofstream fout;
@@ -484,7 +486,7 @@ void SbeDumpCollector::addLogDataToDump(uint32_t pelId, std::string src,
     fout << pel << std::endl;
     fout << "  src: " << src << std::endl;
     auto resource = chipName + " " + std::to_string(chipPos);
-    fout << "  Resource: " << resource << std::endl;
+    fout << "  Resource: " << resource << std::endl;*/
 }
 
 } // namespace openpower::dump::sbe_chipop
